@@ -1,6 +1,6 @@
 {
   "name": "react-native-smart-otp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Production-ready OTP / PIN input for React Native and Expo — autofill, accessibility, theming, dark mode, RTL, and the New Architecture. Zero runtime dependencies.",
   "main": "./lib/commonjs/index.js",
   "module": "./lib/module/index.js",
