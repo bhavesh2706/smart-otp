@@ -1,6 +1,6 @@
 # PROJECT_STATE.md — react-native-smart-otp
 
-_Last updated: 2026-12-15_
+_Last updated: 2026-12-15 (Android AGP 9 install path)_
 
 Source of truth for agents and contributors. Design rationale:
 [`deep-research-report.md`](deep-research-report.md). Milestone checklist:
@@ -93,7 +93,8 @@ Optional: `cd example/android && ./gradlew :app:assembleDebug`
 ## Example app
 
 - **Path:** `example/` — links library from `../src` via Metro (`file:..` in package.json).
-- **Scripts:** `npm run android`, `npm run ios` (targets `"iPhone 17 Pro"`), `npm run start`, `npm run web`.
+- **Scripts:** `npm run android` (Expo `run:android`, boots emulator + `adb reverse` if needed), `npm run android:cli` (React Native CLI), `npm run ios` (targets `"iPhone 17 Pro"`), `npm run start`, `npm run web`.
+- **Android / AGP 9 (RN 0.89):** keep `android.builtInKotlin=false` and `android.newDsl=false` in `example/android/gradle.properties` so Expo SDK 59 modules still apply `kotlin-android` and `libraryVariants`. `MainActivity.kt` must use the two-arg `DefaultReactActivityDelegate` (no `fabricEnabled`). Do **not** patch `expo-constants` in `node_modules`. Expo Go cannot install this app — use a dev client (`npm run android`).
 - **10 sections:** Verify · Ref API · Masked PIN · Alphanumeric · Placeholder/Minimal · Theme switcher · Live toggles · Resend timer · Custom cells · Autofill/capabilities.
 - **Demo gallery:** `DemoGallery` at top of `App.tsx` shows platform GIFs.
 

@@ -30,7 +30,8 @@ npm run typecheck && npm test && npm run build && npm run size
 
 # Example app
 cd example && npm install
-npm run android                    # physical device or emulator
+npm run android                    # Expo: boot emulator if needed, adb reverse, install
+npm run android:cli                # Gradle assemble + adb install -r (same APK)
 npm run ios                        # iPhone 17 Pro simulator (default)
 npm run start                      # Metro dev client (JS-only changes)
 
