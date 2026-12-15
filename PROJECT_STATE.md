@@ -14,7 +14,7 @@ Source of truth for agents and contributors. Design rationale:
 |---|---|
 | **npm** | [`react-native-smart-otp`](https://www.npmjs.com/package/react-native-smart-otp) |
 | **GitHub** | [`bhavesh2706/smart-otp`](https://github.com/bhavesh2706/smart-otp) |
-| **Published** | `1.0.1` on npm (npm account `bhavesh2706`) |
+| **Published** | `1.0.2` on npm (npm account `bhavesh2706`) |
 | **License** | MIT |
 | **Runtime deps** | **Zero required.** Optional peer: `@react-native-clipboard/clipboard` |
 
@@ -34,7 +34,7 @@ Use **raw GitHub URLs** for demo GIFs in README so they render on npmjs.com:
 - **v1.0 shipped** + v1.1 add-ons (i18n, `onVerify`, dynamic themes, keyboard blur, tap-to-edit, caret).
 - **140 tests**, all green. Core **4.71 kB** brotli / full API **6.86 kB** (limits 5 / 8 kB).
 - **Toolchain (2026-12):** React Native **0.89.0**, React **19.3.0**, Expo SDK **59** (example).
-- **Device-verified** (pre-0.89): Android physical + emulator, iOS iPhone 17 Pro simulator. Re-verify after SDK 59 native rebuild.
+- **Device-verified (0.89):** Android emulator kitchen-sink (all 10 sections); iOS iPhone 17 Pro simulator build/launch.
 - **Example app:** 10-section kitchen sink in [`example/App.tsx`](example/App.tsx); platform GIFs in [`docs/demo/`](docs/demo/) and [`example/assets/demo/`](example/assets/demo/).
 
 ---

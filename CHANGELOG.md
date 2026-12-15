@@ -6,6 +6,17 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.2] — 2026-12-15
+
+### Changed
+
+- **Toolchain / example: React Native 0.89 · React 19.3 · Expo SDK 59.** Peer
+  ranges stay `*`. Library Android Play Services phone API → `18.3.1` (Kotlin
+  2.3 on RN 0.89). Example documents AGP 9 opt-outs (`android.builtInKotlin=false`,
+  `android.newDsl=false`) and `npm run android` / `android:cli` install helpers.
+  Device-verified kitchen-sink on Android emulator; iOS simulator build/launch
+  verified on iPhone 17 Pro.
+
 ### Fixed
 
 - **Backspace deletes the boxed cell, not the previous one.** With the caret
@@ -75,29 +86,10 @@ adheres to [Semantic Versioning](https://semver.org/).
   exclusions: tarball **434.9 kB → 93.7 kB**, unpacked **2.4 MB → 459 kB**, files
   **439 → 142**. Only real sources ship (compiled `lib/`, `src/`, `android/src`,
   `build.gradle`, `app.plugin.js`).
-- **Dev toolchain + example upgraded to the latest releases.** Library source is
-  unchanged in behavior (peer deps stay `*`); only the build/test harness and the
-  demo app moved forward.
-  - **Root dev harness:** React 18 → **19.2.7**, React Native 0.76 → **0.86.0**,
-    Jest 29 → **30**, TypeScript 5.7 → **6.0**, `@testing-library/react-native`
-    13 → **14**, `react-native-builder-bob` 0.32 → **0.43**, `size-limit` 11 →
-    **12**, `semantic-release` 24 → **25**, plus ESLint, Prettier and the
-    TypeScript-ESLint stack.
-  - **ESLint migrated to flat config** (`eslint.config.mjs`); the legacy
-    `.eslintrc.js` was removed. ESLint pinned to 9.x (the newest release the
-    React plugin supports).
-  - **Test suite migrated to Testing-Library v14's async API** — `render`,
-    `renderHook`, `fireEvent*`, `rerender` and `unmount` now return Promises and
-    are awaited. `react-test-renderer` was dropped in favour of TL's bundled
-    `test-renderer`. All 122 tests pass.
-  - **builder-bob 0.43:** dropped the now-rejected `esm` flag on the `typescript`
-    target; the `.d.ts` output layout is unchanged so the `exports` map still
-    resolves.
-  - **size-limit budgets raised** to 5 KB (core) / 8 KB (full) to absorb the
-    newer Babel/esbuild output (core 4.51 KB, full 6.55 KB brotli). No feature
-    growth; the library carries zero runtime dependencies.
-  - Replaced the removed `StyleSheet.absoluteFillObject` with
-    `StyleSheet.absoluteFill` (RN 0.86 dropped the former from its types).
+- **Dev toolchain + example upgraded** (peer deps stay `*`). Current harness:
+  React **19.3**, React Native **0.89**, Expo SDK **59**, Jest **30**, TypeScript
+  **6.x**, ESLint **9** flat config, Testing Library **14**, builder-bob **0.44**,
+  size-limit budgets 5 KB / 8 KB. **140** unit tests.
 
 ### Fixed
 

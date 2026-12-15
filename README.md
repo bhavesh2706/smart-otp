@@ -75,7 +75,7 @@ npm install @react-native-clipboard/clipboard
 
 The Android SMS TurboModule **autolinks**. Rebuild the native app after install. **No iOS native code** — Apple does not allow reading SMS; iOS OTP autofill uses the keyboard `oneTimeCode` content type only.
 
-**Tested with:** React 19.3 · React Native 0.89 · Expo SDK 59 (example). New Architecture is the primary target.
+**Tested with:** React **19.3** · React Native **0.89** · Expo SDK **59** (example kitchen-sink, Android emulator + iOS simulator). New Architecture (Fabric / TurboModules) is the primary target.
 
 ## Quick start
 
@@ -265,13 +265,17 @@ Visible cells are decorative; the hidden `TextInput` is the single accessible fi
 
 ## Example app
 
-Kitchen-sink with **10 sections** — see [`example/README.md`](example/README.md):
+Kitchen-sink with **10 sections** (verify, ref API, mask, alphanumeric, themes, toggles, timer, custom cells, autofill) — see [`example/README.md`](example/README.md):
 
 ```sh
 cd example && npm install
-npm run android   # device or emulator
-npm run ios       # simulator
+npm run android        # Expo: boots emulator if needed, adb reverse, install
+npm run android:cli    # Gradle assembleDebug + adb install -r (same APK)
+npm run ios            # iPhone 17 Pro simulator (default)
+npm run start          # Metro for the installed dev client
 ```
+
+Use a **dev client** (`expo run:*`), not Expo Go, for Android SMS. On RN 0.89 / AGP 9 the example keeps `android.builtInKotlin=false` and `android.newDsl=false` so Expo SDK 59 modules still build.
 
 ## Contributing
 

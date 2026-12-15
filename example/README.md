@@ -13,17 +13,19 @@ the top of the app, in the [root README](../README.md#preview), and in the
 
 ```sh
 npm install
-# Development build (full native features):
-npm run android   # physical device or emulator
-npm run ios       # iPhone 17 Pro simulator (default)
+# Development build (full native features) — Expo SDK 59 / RN 0.89:
+npm run android        # Expo: boot emulator if needed, adb reverse, install
+npm run android:cli    # Gradle assembleDebug + adb install -r (same APK)
+npm run ios            # iPhone 17 Pro simulator (default)
+npm run start          # Metro for an already-installed dev client
 # JS-only features also run in Expo Go / web:
 npm run web
 ```
 
-> **Android SMS** needs `expo run:android`, not Expo Go. **iOS** needs
-> `expo run:ios` for the dev client; see [CONTRIBUTING.md](../CONTRIBUTING.md)
-> if the app crashes at launch (ExpoModulesJSI embed). All other features
-> degrade gracefully.
+> **Android SMS** needs a native rebuild (`npm run android` / `android:cli`), not
+> Expo Go. **iOS** needs `npm run ios` for the dev client; see
+> [CONTRIBUTING.md](../CONTRIBUTING.md) if the app crashes at launch
+> (`ExpoModulesJSI` embed). All other features degrade gracefully.
 
 ## What it shows
 
