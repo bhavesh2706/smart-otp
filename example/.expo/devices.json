@@ -1,44 +1,8 @@
 {
   "devices": [
     {
-      "installationId": "a4c2bab0-752b-401b-8116-4f37efb022a3",
-      "lastUsed": 1783708186345
-    },
-    {
-      "installationId": "E0D97A09-63A7-4803-A88B-96125CEF9B10",
-      "lastUsed": 1783708138472
-    },
-    {
-      "installationId": "233cf6e0-e7c4-4804-8268-69a3766279d1",
-      "lastUsed": 1783700982673
-    },
-    {
-      "installationId": "17756b7e-cb3f-4787-9b85-70d561a976be",
-      "lastUsed": 1783420400846
-    },
-    {
-      "installationId": "2e1e8737-d753-430e-8925-279a41320425",
-      "lastUsed": 1783417500247
-    },
-    {
-      "installationId": "43F8B1CD-DE58-4116-A078-5A3DFAB2BE86",
-      "lastUsed": 1783411030067
-    },
-    {
-      "installationId": "1844ed8f-57d0-46d1-9939-bc0f37c89402",
-      "lastUsed": 1783410307889
-    },
-    {
-      "installationId": "2ab52aa8-153f-4490-802c-588d6df443fa",
-      "lastUsed": 1782480638036
-    },
-    {
-      "installationId": "EF02C9E8-5CF8-48A4-8E98-2C578FE3AA19",
-      "lastUsed": 1782478688891
-    },
-    {
-      "installationId": "0abad672-020b-43c0-8bbd-029103079bd4",
-      "lastUsed": 1782476438311
+      "installationId": "F447D227-80C3-4D1A-BBE7-9AFE8412F114",
+      "lastUsed": 1797336345788
     }
   ]
 }

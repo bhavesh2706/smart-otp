@@ -1,7 +1,6 @@
 # Contributing to react-native-smart-otp
 
-Thanks for your interest in improving the project. This guide covers the
-workflow, standards and tooling.
+Thanks for helping improve the library. Keep changes focused, backward-compatible, and lean on dependencies.
 
 ## Development setup
 
@@ -13,117 +12,103 @@ npm install
 
 ### Example app
 
-The kitchen-sink demo in [`example/`](example/) links the library from `../src`
-via Metro, so library edits hot-reload without rebuilding the native app.
+[`example/`](example/) links the library from `../src` via Metro — JS edits hot-reload without a native rebuild.
 
 ```sh
 cd example
 npm install
 
-# Full feature set (Android SMS Retriever, clipboard, New Architecture):
-npm run android   # physical device or emulator
-npm run ios       # iPhone 17 Pro simulator (default)
+# Full feature set (Android SMS, clipboard, New Architecture):
+npm run android
+npm run ios
 
-# JS-only (themes, timer, iOS oneTimeCode) — Expo Go / web:
-npm run start     # dev client, if already installed
+# JS-only (themes, timer, iOS oneTimeCode):
+npm run start
 npm run web
 ```
 
-> **Android SMS** needs a **Development Build** (`expo run:android`), not Expo
-> Go. Unsupported native capabilities degrade gracefully everywhere else.
->
-> **iOS (Expo SDK 57):** the example `Podfile` includes a `post_install` hook
-> that embeds `ExpoModulesJSI.framework` — without it the dev client crashes at
-> launch. After changing native deps, run `cd ios && pod install` then
-> `npm run ios`.
->
-> Connect a device or emulator (`adb devices` / Xcode Simulator). After the
-> first native build, `npm run start` in `example/` is enough for JS-only
-> changes. Re-run `npm run android` / `ios` when native code or Expo config
-> changes.
+**Android SMS** needs a development build (`expo run:android`), not Expo Go.
+
+**iOS (Expo SDK 59):** the example `Podfile` embeds `ExpoModulesJSI.framework` in `post_install` (needed since SDK 57). Without it the dev client can crash at launch. After native dependency changes:
+
+```sh
+cd example/ios && pod install && cd ..
+npm run ios
+```
 
 See [example/README.md](example/README.md) for what the demo covers.
 
 ## Quality gates
 
-Every change must pass all gates before review. They mirror CI — run from the
-**repo root**:
+Run from the **repo root** before opening a PR (mirrors CI):
 
 ```sh
-npm run typecheck   # tsc --noEmit, strict mode
-npm run lint        # eslint (flat config: eslint.config.mjs)
+npm run typecheck   # tsc --noEmit, strict
+npm run lint        # eslint
 npm run format      # prettier --check
 npm test            # jest
-npm run build       # react-native-builder-bob (CJS + ESM + d.ts)
+npm run build       # react-native-builder-bob
 npm run size        # size-limit (core ≤ 5 kB / full ≤ 8 kB brotli)
 ```
 
-`npm run lint -- --fix` and `npx prettier --write "src/**/*.{ts,tsx}"` auto-fix
-most issues.
+Auto-fix: `npm run lint -- --fix` and `npx prettier --write "src/**/*.{ts,tsx}"`.
 
-For native or example changes, verify the example app on **both** platforms:
+For native or example changes, verify on **both** platforms:
 
 ```sh
-cd example && npm run android   # device or emulator
-cd example && npm run ios       # simulator
+cd example && npm run android
+cd example && npm run ios
 ```
 
 ## Coding standards
 
-- TypeScript **strict**; no `any`, no ignored errors.
-- Functional components and hooks only — no class components.
-- `const` over `let`; `readonly` props; exhaustive `switch` statements.
-- Business logic lives in hooks/utils, not UI components.
-- Native code stays isolated; the JS surface must degrade gracefully when a
-  native module is absent.
+- TypeScript **strict** — no `any`, no ignored errors.
+- Functional components and hooks only.
+- Business logic in hooks/utils, not UI components.
+- Native code stays isolated; the JS surface **must degrade gracefully** when a module is absent.
 - Every exported API needs a JSDoc comment.
-- No new **required** runtime dependencies without discussion. Optional native
-  modules are optional peer dependencies, dynamically required.
-- Additive, backward-compatible props and APIs — no breaking changes without a
-  major release.
+- **No new required runtime dependencies** without discussion. Optional native features use optional peers and dynamic requires.
+- Additive, backward-compatible APIs only — breaking changes need a major release.
 
 ## Tests
 
-- Co-locate tests in `__tests__` next to the code.
-- Unit-test pure logic; component-test UI with React Native Testing Library
-  (async `render` / `fireEvent` — await them).
-- Mock native modules (see `src/native/__mocks__`).
-- New features and bug fixes require tests.
+- Co-locate tests in `__tests__` next to the source.
+- Unit-test pure logic; component-test UI with React Native Testing Library (await `render` / `fireEvent`).
+- Mock native modules (`src/native/__mocks__`).
+- New features and bug fixes need tests.
 
 ## Commits & releases
 
-This project uses [Conventional Commits](https://www.conventionalcommits.org/).
-`semantic-release` derives the version and changelog from commit messages:
+Use [Conventional Commits](https://www.conventionalcommits.org/). `semantic-release` derives version and changelog:
 
 - `fix:` → patch
 - `feat:` → minor
 - `feat!:` / `BREAKING CHANGE:` → major
 
-Examples: `feat(themes): add high-contrast variant`, `fix(sms): unregister
-receiver on consent denial`, `docs: add iOS demo GIFs and refresh README`.
+Examples: `feat(themes): add high-contrast variant`, `fix(sms): unregister receiver on consent denial`.
 
 ## Pull requests
 
 1. Branch from `main`.
-2. Keep PRs focused; describe the motivation and any trade-offs.
-3. Ensure all gates pass and docs ([README](README.md) / [CHANGELOG](CHANGELOG.md))
-   are updated when user-facing behavior changes.
-4. Link any related issue.
+2. Keep the PR focused; describe motivation and trade-offs.
+3. All quality gates green; update [README](README.md) when user-facing behavior changes.
+4. Link related issues.
 
 ## Architecture notes
 
-The library favours composition over configuration. Key decisions (single hidden
-`TextInput`, JS-side OTP extraction, iOS-needs-no-native, graceful degradation)
-are documented in the [README](README.md). Read that and recent
-[CHANGELOG](CHANGELOG.md) entries before large changes.
-
-Repository layout:
+- Single hidden `TextInput` behind cells so platform autofill fills the code atomically.
+- **No iOS native module** — SMS reading is not allowed; use keyboard `oneTimeCode`.
+- Android SMS is a Kotlin TurboModule (`android/`) — Retriever + User Consent, no SMS permission.
+- Prefer composition over configuration; do not reintroduce documented dead-ends (see [PROJECT_STATE.md](PROJECT_STATE.md) if present).
 
 ```
-src/            library source (components, hooks, native bridge, themes, utils)
-android/        Kotlin TurboModule (SMS Retriever + User Consent)
-example/        Expo kitchen-sink demo (links ../src via Metro)
-docs/           README assets (Android + iOS demo GIFs)
-example/ios/    Expo prebuild output (Podfile embed fix for ExpoModulesJSI)
+src/            library source
+android/        Kotlin TurboModule (SMS)
+example/        Expo kitchen-sink (links ../src)
+docs/           README demo GIFs
 app.plugin.js   Expo config plugin
 ```
+
+## License
+
+By contributing, you agree that your contributions are licensed under the MIT License.

@@ -125,7 +125,9 @@ export const SmartOtp = {
     handler: (payload: SmsReceivedPayload) => void
   ): Pick<EmitterSubscription, 'remove'> {
     return (
-      getEmitter()?.addListener(EVENT.received, handler) ?? NOOP_SUBSCRIPTION
+      getEmitter()?.addListener(EVENT.received, (payload: object) => {
+        handler(payload as SmsReceivedPayload);
+      }) ?? NOOP_SUBSCRIPTION
     );
   },
 
@@ -140,6 +142,10 @@ export const SmartOtp = {
   addErrorListener(
     handler: (payload: SmsErrorPayload) => void
   ): Pick<EmitterSubscription, 'remove'> {
-    return getEmitter()?.addListener(EVENT.error, handler) ?? NOOP_SUBSCRIPTION;
+    return (
+      getEmitter()?.addListener(EVENT.error, (payload: object) => {
+        handler(payload as SmsErrorPayload);
+      }) ?? NOOP_SUBSCRIPTION
+    );
   },
 } as const;

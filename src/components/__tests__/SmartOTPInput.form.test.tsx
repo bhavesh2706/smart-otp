@@ -32,7 +32,7 @@ function OTPForm({ onSubmit }: { onSubmit: (values: FormValues) => void }) {
           />
         )}
       />
-      <Button title="Submit" onPress={handleSubmit(onSubmit)} />
+      <Button title="Submit" onPress={() => void handleSubmit(onSubmit)()} />
     </>
   );
 }

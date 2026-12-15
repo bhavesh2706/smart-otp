@@ -258,7 +258,7 @@ describe('SmartOTPInput', () => {
 
     const root = toJSON() as { props: { style?: ViewStyle } };
     const rootStyle = StyleSheet.flatten(root.props.style);
-    expect(rootStyle.transform).toBeDefined();
+    expect(rootStyle?.transform).toBeDefined();
   });
 
   it('keeps the hidden input hit-testable on iOS (opacity > 0.01)', async () => {
@@ -271,8 +271,8 @@ describe('SmartOTPInput', () => {
     const style = StyleSheet.flatten(
       getByTestId(INPUT).props.style as ViewStyle
     );
-    expect(style.opacity).toBeGreaterThan(0.01);
-    expect(style.opacity).toBeLessThan(0.1);
+    expect(style?.opacity).toBeGreaterThan(0.01);
+    expect(style?.opacity).toBeLessThan(0.1);
   });
 
   // Default theme cell pitch = cellSize(48) + cellGap(8) = 56.

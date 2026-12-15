@@ -22,6 +22,7 @@ import type {
   GestureResponderEvent,
   KeyboardTypeOptions,
   StyleProp,
+  TextInputInstance,
   TextStyle,
   ViewStyle,
 } from 'react-native';
@@ -373,7 +374,7 @@ const SmartOTPInputComponent = (
   const [selection, setSelection] = useState<
     { start: number; end: number } | undefined
   >(undefined);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
 
   // Keep latest callbacks/value in refs so `commit` stays referentially stable.
   const valueRef = useRef(value);

@@ -147,24 +147,20 @@ const OTPCellComponent = ({
   );
 
   const digitStyle = useMemo<TextStyle>(() => {
-    const base: TextStyle = {
+    // Apply font family / weight only when set. With custom fonts on iOS,
+    // `fontWeight` does not switch the typeface — use a weighted `fontFamily`
+    // (e.g. "Inter-SemiBold") and leave `fontWeight` undefined.
+    // Spread (don't mutate) — RN 0.89 TextStyle fields are readonly.
+    return {
       fontSize: theme.fontSize,
       color: isEmpty
         ? (placeholderTextColor ?? theme.colors.placeholder)
         : theme.colors.text,
       includeFontPadding: false,
       textAlign: 'center',
+      ...(theme.fontFamily ? { fontFamily: theme.fontFamily } : null),
+      ...(theme.fontWeight ? { fontWeight: theme.fontWeight } : null),
     };
-    // Apply font family / weight only when set. With custom fonts on iOS,
-    // `fontWeight` does not switch the typeface — use a weighted `fontFamily`
-    // (e.g. "Inter-SemiBold") and leave `fontWeight` undefined.
-    if (theme.fontFamily) {
-      base.fontFamily = theme.fontFamily;
-    }
-    if (theme.fontWeight) {
-      base.fontWeight = theme.fontWeight;
-    }
-    return base;
   }, [isEmpty, placeholderTextColor, theme]);
 
   const display = isEmpty ? (placeholder ?? '') : mask ? maskSymbol : char;

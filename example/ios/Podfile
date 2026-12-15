@@ -20,6 +20,28 @@ ENV['RCT_HERMES_V1_ENABLED'] ||= '0' if podfile_properties['expo.useHermesV1'] =
 # (e.g. EXPO_USE_PRECOMPILED_MODULES exported by EAS Build), so force-disable here before the default.
 ENV['EXPO_USE_PRECOMPILED_MODULES'] = '0' if podfile_properties['EXPO_USE_PRECOMPILED_MODULES'] == 'false'
 ENV['EXPO_USE_PRECOMPILED_MODULES'] ||= '1'
+
+# RN 0.89 podspecs download prebuilt xcframeworks from repo.reactnative.dev.
+# That CDN resets mid-transfer, and React-Core-prebuilt.podspec aborts pod install.
+# When a complete tarball is already in PrebuiltArtifacts/, feed it as a file://
+# source so CocoaPods does not download it again. A missing file falls through
+# to the normal CDN download.
+prebuilt = File.join(__dir__, 'PrebuiltArtifacts')
+
+def complete_tarball?(path, min_bytes)
+  File.file?(path) && File.size(path) >= min_bytes
+end
+
+core_tarball = File.join(prebuilt, 'reactnative-core-0.89.0-debug.tar.gz')
+deps_tarball = File.join(prebuilt, 'reactnative-dependencies-0.89.0-debug.tar.gz')
+hermes_tarball = Dir[File.join(prebuilt, 'hermes-ios-*-debug.tar.gz')]
+  .select { |path| complete_tarball?(path, 20_000_000) }
+  .max_by { |path| File.size(path) }
+
+ENV['RCT_TESTONLY_RNCORE_TARBALL_PATH'] ||= core_tarball if complete_tarball?(core_tarball, 80_000_000)
+ENV['RCT_USE_LOCAL_RN_DEP'] ||= deps_tarball if complete_tarball?(deps_tarball, 30_000_000)
+ENV['HERMES_ENGINE_TARBALL_PATH'] ||= hermes_tarball if hermes_tarball
+
 platform :ios, podfile_properties['ios.deploymentTarget'] || '16.4'
 
 prepare_react_native_project!

@@ -28,3 +28,6 @@ project.xcworkspace
 
 # CocoaPods
 /Pods/
+
+# Local copies of RN 0.89 prebuilt tarballs (see Podfile). Not source.
+/PrebuiltArtifacts/
