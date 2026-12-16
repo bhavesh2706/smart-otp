@@ -69,8 +69,8 @@ repositories {
 
 dependencies {
   implementation "com.facebook.react:react-native:+"
-  implementation "androidx.core:core-ktx:1.13.1"
+  implementation "androidx.core:core-ktx:1.19.1"
   // Google Play Services SMS Retriever / User Consent APIs.
-  implementation "com.google.android.gms:play-services-auth:21.2.0"
+  implementation "com.google.android.gms:play-services-auth:22.0.0"
   implementation "com.google.android.gms:play-services-auth-api-phone:18.3.1"
 }
